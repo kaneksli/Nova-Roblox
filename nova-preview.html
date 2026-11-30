@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nova Client — предпросмотр дизайна</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          nova: {
+            bg: "#0b0b12",
+            surface: "#14141f",
+            surfaceAlt: "#1b1b2a",
+            border: "#262638",
+            text: "#e8e8f0",
+            textDim: "#9a9ab0",
+            accent: "#7c5cff",
+            accentAlt: "#00e5ff",
+            danger: "#ff5c7c",
+            warning: "#ffb454",
+            success: "#4ade80",
+          },
+        },
+      },
+    },
+  };
+</script>
+<style>
+  body { background:#0b0b12; color:#e8e8f0; font-family: -apple-system, Segoe UI, Inter, sans-serif; }
+  .nova-card { background: rgba(20,20,31,0.8); border:1px solid #262638; border-radius:1.25rem; box-shadow:0 4px 24px rgba(0,0,0,0.35); }
+  .nova-card-interactive { transition: all .2s; }
+  .nova-card-interactive:hover { border-color: rgba(124,92,255,0.5); box-shadow:0 0 20px rgba(124,92,255,0.35); cursor:pointer; }
+  .nova-btn-primary { background:#7c5cff; color:white; border-radius:0.5rem; padding:0.5rem 1rem; font-weight:500; box-shadow:0 0 20px rgba(124,92,255,0.35); }
+  .nav-item { display:flex; align-items:center; gap:0.75rem; padding:0.6rem 0.75rem; border-radius:0.5rem; font-size:0.875rem; color:#9a9ab0; }
+  .nav-item.active { background: rgba(124,92,255,0.15); color:#7c5cff; border:1px solid rgba(124,92,255,0.3); }
+  .nav-item:hover:not(.active) { background:#1b1b2a; color:#e8e8f0; }
+</style>
+</head>
+<body class="h-screen w-screen overflow-hidden">
+<div class="flex h-screen w-screen">
+
+  <!-- Sidebar -->
+  <aside class="w-60 shrink-0 h-screen bg-nova-surface/60 border-r border-nova-border flex flex-col">
+    <div class="px-5 py-5 flex items-center gap-2">
+      <div class="h-8 w-8 rounded-lg" style="background:linear-gradient(135deg,#7c5cff,#00e5ff)"></div>
+      <span class="font-semibold text-lg tracking-wide">Nova</span>
+    </div>
+    <nav class="flex-1 px-3 space-y-1">
+      <div class="nav-item active">📊 Dashboard</div>
+      <div class="nav-item">👥 Accounts</div>
+      <div class="nav-item">🗂 Multi-Instance</div>
+      <div class="nav-item">🎛 Game Settings</div>
+      <div class="nav-item">🎨 Customization</div>
+      <div class="nav-item">🧩 Plugins</div>
+      <div class="nav-item">📈 System Monitor</div>
+      <div class="nav-item">📜 Activity Logs</div>
+      <div class="nav-item">⚙️ Settings</div>
+    </nav>
+    <div class="px-5 py-4 text-xs text-nova-textDim border-t border-nova-border">
+      Nova Client v0.1.0
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="flex-1 overflow-y-auto p-6 space-y-6">
+    <header>
+      <h1 class="text-2xl font-semibold">Добро пожаловать в Nova</h1>
+      <p class="text-nova-textDim text-sm mt-1">Панель управления вашими Roblox-аккаунтами и процессами</p>
+    </header>
+
+    <!-- Stat cards -->
+    <div class="grid grid-cols-4 gap-4">
+      <div class="nova-card p-4">
+        <div class="text-xs text-nova-textDim">Сохранено аккаунтов</div>
+        <div class="text-xl font-semibold mt-1">4</div>
+      </div>
+      <div class="nova-card p-4">
+        <div class="text-xs text-nova-textDim">Запущено процессов</div>
+        <div class="text-xl font-semibold mt-1">1</div>
+      </div>
+      <div class="nova-card p-4">
+        <div class="text-xs text-nova-textDim">CPU</div>
+        <div class="text-xl font-semibold mt-1">23%</div>
+      </div>
+      <div class="nova-card p-4">
+        <div class="text-xs text-nova-textDim">RAM</div>
+        <div class="text-xl font-semibold mt-1">6.2 / 16.0 GB</div>
+      </div>
+    </div>
+
+    <!-- Quick launch -->
+    <section class="nova-card p-5">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-medium">Быстрый запуск</h2>
+        <input class="bg-nova-surfaceAlt border border-nova-border rounded-lg px-3 py-2 text-sm w-40" placeholder="Place ID игры" />
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <div class="nova-card nova-card-interactive p-3 flex items-center gap-3">
+          <div class="h-10 w-10 rounded-full shrink-0" style="background:#7c5cff"></div>
+          <div class="min-w-0">
+            <div class="truncate text-sm font-medium">Основной</div>
+            <div class="truncate text-xs text-nova-textDim">@novaplayer_main</div>
+          </div>
+        </div>
+        <div class="nova-card nova-card-interactive p-3 flex items-center gap-3">
+          <div class="h-10 w-10 rounded-full shrink-0" style="background:#00e5ff"></div>
+          <div class="min-w-0">
+            <div class="truncate text-sm font-medium">Фарм</div>
+            <div class="truncate text-xs text-nova-textDim">@novaplayer_alt1</div>
+          </div>
+        </div>
+        <div class="nova-card nova-card-interactive p-3 flex items-center gap-3">
+          <div class="h-10 w-10 rounded-full shrink-0" style="background:#ff5c7c"></div>
+          <div class="min-w-0">
+            <div class="truncate text-sm font-medium">Трейд</div>
+            <div class="truncate text-xs text-nova-textDim">@novaplayer_alt2</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compatibility banner (Multi-Instance style) -->
+    <section class="nova-card p-4 border border-nova-warning/30" style="background:rgba(255,180,84,0.05)">
+      <h3 class="text-sm font-medium mb-1" style="color:#ffb454">Важно: ограничения Roblox</h3>
+      <p class="text-xs text-nova-textDim leading-relaxed">
+        Nova не использует инжекторы, модифицированные .exe или обход системной блокировки — это
+        запрещено правилами проекта и может привести к блокировке аккаунта.
+      </p>
+    </section>
+
+    <p class="text-center text-xs text-nova-textDim pt-4">
+      Это статичный HTML-снимок текущего визуального стиля React-приложения — не сама рабочая Tauri-сборка.
+    </p>
+  </main>
+</div>
+</body>
+</html>

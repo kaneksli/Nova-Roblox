@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Dark Theme defaults — overwritten at runtime by useUiSettings once the
+     saved Customization preferences load from the backend (spec section 8).
+     Keeping real defaults here (not blank) avoids a flash of unstyled UI. */
+  --nova-bg: 11 11 18;
+  --nova-surface: 20 20 31;
+  --nova-surface-alt: 27 27 42;
+  --nova-border: 38 38 56;
+  --nova-text: 232 232 240;
+  --nova-text-dim: 154 154 176;
+  --nova-accent: 124 92 255;
+  --nova-accent-alt: 0 229 255;
+  --nova-danger: 255 92 124;
+  --nova-warning: 255 180 84;
+  --nova-success: 74 222 128;
+  --nova-card-opacity: 0.8;
+}
+
+@layer base {
+  * {
+    @apply border-nova-border;
+  }
+  body {
+    @apply antialiased overflow-hidden select-none;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-nova-surfaceAlt rounded-full;
+  }
+}
+
+@layer components {
+  .nova-card {
+    background-color: rgb(var(--nova-surface) / var(--nova-card-opacity));
+    @apply backdrop-blur-xs border border-nova-border rounded-xl2 shadow-card;
+  }
+  .nova-card-interactive {
+    @apply nova-card transition-all duration-200 hover:border-nova-accent/50 hover:shadow-neon cursor-pointer;
+  }
+  .nova-btn-primary {
+    @apply bg-nova-accent hover:bg-nova-accent/90 text-white font-medium rounded-lg px-4 py-2 transition-colors shadow-neon;
+  }
+  .nova-btn-secondary {
+    @apply bg-nova-surfaceAlt hover:bg-nova-surfaceAlt/70 text-nova-text font-medium rounded-lg px-4 py-2 transition-colors border border-nova-border;
+  }
+  .nova-btn-danger {
+    @apply bg-nova-danger/90 hover:bg-nova-danger text-white font-medium rounded-lg px-4 py-2 transition-colors;
+  }
+  .nova-input {
+    @apply bg-nova-surfaceAlt border border-nova-border rounded-lg px-3 py-2 text-nova-text placeholder:text-nova-textDim focus:outline-none focus:border-nova-accent;
+  }
+}

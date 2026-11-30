@@ -1,0 +1,41 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: Build portable Windows EXE
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build application (without installer)
+        run: npx tauri build --no-bundle
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nova-Client-Windows-EXE
+          path: src-tauri/target/release/nova-client.exe
+          if-no-files-found: error
+          retention-days: 14
